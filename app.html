@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>IS 457 Assignment 2</title>
+	<!-- Ionicons CDN for icons -->
+	<link rel="stylesheet" href="https://unpkg.com/ionicons@5.5.2/dist/ionicons.css">
+	<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+	<style>
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			background: #f4f4f4;
+		}
+		header {
+			background: #222;
+			color: #fff;
+			padding: 16px 0;
+			text-align: center;
+			font-size: 1.2em;
+			position: relative;
+		}
+		.icon-btn {
+			background: none;
+			border: none;
+			color: #fff;
+			font-size: 1.7em;
+			position: absolute;
+			right: 16px;
+			top: 16px;
+			cursor: pointer;
+		}
+		.go-back-btn {
+			background: none;
+			border: none;
+			color: #fff;
+			font-size: 1.7em;
+			position: absolute;
+			left: 16px;
+			top: 16px;
+			cursor: pointer;
+		}
+		main {
+			min-height: 60vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
+		.hidden {
+			display: none;
+		}
+		.primary-btn {
+			background: #e67e22; /* Custom primary color */
+			color: #fff;
+			border: none;
+			padding: 12px 32px;
+			margin: 12px;
+			border-radius: 6px;
+			font-size: 1.1em;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		.primary-btn:hover {
+			background: #ca6f1e;
+		}
+		.icon-btn svg, .icon-btn ion-icon, .go-back-btn ion-icon {
+			vertical-align: middle;
+		}
+		/* Home page paragraph styling */
+		#home-content p {
+			background: #b2bec3; /* Custom background color */
+			text-align: center;
+			padding: 18px;
+			border-radius: 8px;
+			margin: 18px 0;
+			font-size: 1.2em;
+		}
+		footer {
+			background: #222;
+			color: #fff;
+			text-align: center;
+			padding: 12px 0;
+			position: fixed;
+			width: 100%;
+			bottom: 0;
+			left: 0;
+		}
+		@media (max-width: 600px) {
+			main { padding-bottom: 60px; }
+			footer { font-size: 0.9em; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Header (same for all pages) -->
+	<header>
+		<button class="go-back-btn hidden" id="goBackBtn" title="Go Back">
+			<ion-icon name="arrow-back"></ion-icon>
+		</button>
+		I S 457 Assignments Professor Jianqing “Fisher” Wu
+		<button class="icon-btn" id="commentIconBtn" title="Go to Comment">
+			<ion-icon name="chatbox-ellipses"></ion-icon>
+		</button>
+	</header>
+
+	<!-- Home Page -->
+	<main id="home-content">
+		<p>Choose Your Favorite Sports Game</p>
+		<button class="primary-btn" id="selectBtn">Select</button>
+		<p style="margin-top: 40px;">Your Name: <b>John Doe</b><br>Student ID: <b>123456789</b></p>
+	</main>
+
+	<!-- Sports Page -->
+	<main id="sports-content" class="hidden">
+		<button class="go-back-btn" id="sportsGoBackBtn" title="Go Back">
+			<ion-icon name="arrow-back"></ion-icon>
+		</button>
+		<div style="margin-top: 40px;">
+			<button class="primary-btn sport-btn" data-sport="Soccer">Soccer</button>
+			<button class="primary-btn sport-btn" data-sport="Basketball">Basketball</button>
+			<button class="primary-btn sport-btn" data-sport="Tennis">Tennis</button>
+		</div>
+	</main>
+
+	<!-- Answer Page -->
+	<main id="answer-content" class="hidden">
+		<div style="margin-top: 40px; text-align:center;">
+			<p id="selectedSportText">You selected: </p>
+			<button class="primary-btn" id="confirmBtn">
+				<ion-icon name="thumbs-up"></ion-icon> Yes, confirm
+			</button>
+			<button class="primary-btn" id="chooseAgainBtn">
+				<ion-icon name="thumbs-down"></ion-icon> No, choose again
+			</button>
+		</div>
+	</main>
+
+	<!-- Comment Page -->
+	<main id="comment-content" class="hidden">
+		<div style="margin-top: 40px; text-align:center;">
+			<p>Comments page (add your comments here)</p>
+		</div>
+	</main>
+
+	<!-- Footer (only on home page) -->
+	<footer id="footer-home">
+		John Doe - 123456789
+	</footer>
+
+	<script>
+		// Navigation logic
+		const home = document.getElementById('home-content');
+		const sports = document.getElementById('sports-content');
+		const answer = document.getElementById('answer-content');
+		const comment = document.getElementById('comment-content');
+		const footer = document.getElementById('footer-home');
+		const goBackBtn = document.getElementById('goBackBtn');
+		const commentIconBtn = document.getElementById('commentIconBtn');
+		const selectBtn = document.getElementById('selectBtn');
+		const sportsGoBackBtn = document.getElementById('sportsGoBackBtn');
+		const sportBtns = document.querySelectorAll('.sport-btn');
+		const selectedSportText = document.getElementById('selectedSportText');
+		const confirmBtn = document.getElementById('confirmBtn');
+		const chooseAgainBtn = document.getElementById('chooseAgainBtn');
+
+		let selectedSport = '';
+
+		function showPage(page) {
+			home.classList.add('hidden');
+			sports.classList.add('hidden');
+			answer.classList.add('hidden');
+			comment.classList.add('hidden');
+			goBackBtn.classList.add('hidden');
+			sportsGoBackBtn.classList.add('hidden');
+			footer.style.display = 'none';
+
+			switch(page) {
+				case 'home':
+					home.classList.remove('hidden');
+					footer.style.display = 'block';
+					break;
+				case 'sports':
+					sports.classList.remove('hidden');
+					sportsGoBackBtn.classList.remove('hidden');
+					break;
+				case 'answer':
+					answer.classList.remove('hidden');
+					break;
+				case 'comment':
+					comment.classList.remove('hidden');
+					goBackBtn.classList.remove('hidden');
+					break;
+			}
+		}
+
+		// Initial page
+		showPage('home');
+
+		// Home -> Sports
+		selectBtn.addEventListener('click', () => {
+			showPage('sports');
+		});
+
+		// Sports -> Answer
+		sportBtns.forEach(btn => {
+			btn.addEventListener('click', () => {
+				selectedSport = btn.getAttribute('data-sport');
+				selectedSportText.textContent = 'You selected: ' + selectedSport;
+				showPage('answer');
+			});
+		});
+
+		// Sports Go Back -> Home
+		sportsGoBackBtn.addEventListener('click', () => {
+			showPage('home');
+		});
+
+		// Answer: Confirm -> Home
+		confirmBtn.addEventListener('click', () => {
+			showPage('home');
+		});
+
+		// Answer: Choose Again -> Sports
+		chooseAgainBtn.addEventListener('click', () => {
+			showPage('sports');
+		});
+
+		// Header chatbox icon -> Comment
+		commentIconBtn.addEventListener('click', () => {
+			showPage('comment');
+		});
+
+		// Comment page Go Back -> Home
+		goBackBtn.addEventListener('click', () => {
+			showPage('home');
+		});
+	</script>
+</body>
+</html>
